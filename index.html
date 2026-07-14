@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Custom Cast Receiver</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+
+    /* The built-in Cast media player fills the screen */
+    cast-media-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Logo screen shown while paused. Hidden by default. */
+    #logo-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0b0f;               /* solid so it fully covers the frozen frame */
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease;
+      z-index: 10;                       /* sits above the player */
+    }
+
+    #logo-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #logo-overlay img {
+      max-width: 32vw;                   /* restrained: logo only, nothing else */
+      max-height: 32vh;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cast Application Framework built-in player -->
+  <cast-media-player></cast-media-player>
+
+  <!-- Shown only when playback is paused -->
+  <div id="logo-overlay">
+    <img src="https://dxkcfokobeg0u.cloudfront.net/v1/images/static/etv-logo-1.png" alt="App logo" />
+  </div>
+
+  <!-- ALWAYS load the framework from Google, never self-host this one -->
+  <script src="//www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+
+  <!-- Cast Debug Logger (dev only). Must come AFTER the framework script. -->
+  <script src="//www.gstatic.com/cast/sdk/libs/devtools/debug_layer/caf_receiver_logger.js"></script>
+
+  <!-- Your own receiver logic (self-hosted, alongside index.html) -->
+  <script src="./receiver.js"></script>
+</body>
+</html>
