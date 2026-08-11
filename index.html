@@ -2,36 +2,42 @@
 <html>
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom Cast Receiver</title>
   <style>
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
       height: 100%;
       background: #000;
       overflow: hidden;
     }
 
-    /* The built-in Cast media player fills the screen */
+    /* Built-in Cast media player fills full TV screen */
     cast-media-player {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
     }
 
-    /* Logo screen shown while paused. Hidden by default. */
+    /* Logo overlay displayed on pause */
     #logo-overlay {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0b0b0f;               /* solid so it fully covers the frozen frame */
+      background: #0b0b0f;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.35s ease;
-      z-index: 10;                       /* sits above the player */
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      z-index: 10;
     }
 
     #logo-overlay.visible {
@@ -40,7 +46,7 @@
     }
 
     #logo-overlay img {
-      max-width: 32vw;                   /* restrained: logo only, nothing else */
+      max-width: 32vw;
       max-height: 32vh;
       object-fit: contain;
     }
@@ -55,13 +61,13 @@
     <img src="https://dxkcfokobeg0u.cloudfront.net/v1/images/static/etv-logo-1.png" alt="App logo" />
   </div>
 
-  <!-- ALWAYS load the framework from Google, never self-host this one -->
-  <script src="//www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+  <!-- Google Cast Framework (Explicit https:// added) -->
+  <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
 
-  <!-- Cast Debug Logger (dev only). Must come AFTER the framework script. -->
-  <script src="//www.gstatic.com/cast/sdk/libs/devtools/debug_layer/caf_receiver_logger.js"></script>
+  <!-- Debug Logger -->
+  <script src="https://www.gstatic.com/cast/sdk/libs/devtools/debug_layer/caf_receiver_logger.js"></script>
 
-  <!-- Your own receiver logic (self-hosted, alongside index.html) -->
+  <!-- Receiver Logic -->
   <script src="./receiver.js"></script>
 </body>
 </html>
